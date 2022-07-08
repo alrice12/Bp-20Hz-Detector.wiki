@@ -54,18 +54,18 @@ The TF will correspond to the particular preamplifier used during the deployment
 
 ### Nilus error
 
-If you get an error 
+If you get the error 
 
 > Undefined function or variable 'Detections' 
 
-make sure MATLAB is looking in the right place for nilus.jar by modifying your javaclasspath. If that doesn’t make sense, follow the directions for Step 1 and 2 of the blue whale B call detector (re: getting nilus.jar in the correct place via ‘trition_dev_sherbert’ folder). 
+make sure MATLAB is looking in the right place for nilus.jar by modifying your javaclasspath. If you don't know what nilus.jar is, follow the set up directions for the [Bm-Bcall-Detector](NEED TO ADD). 
 
 ### Verify and modify XML output
 1. Open output files in your favorite XML editor ([Notepad++](https://notepad-plus-plus.org/downloads/) should work well)
 2. Verify that deployment information (project, site, deployment #) and start/end dates look correct.  
 3. If the deployment did not start at 00:00:00, change the start time of the first detection to match the the deployment start time
 
-![XMLstarttime](https://user-images.githubusercontent.com/54909460/178065604-72efe94f-6b8e-463d-a0fa-e8328edda383.png)
+![XMLstarttime](https://user-images.githubusercontent.com/54909460/178065926-00d186f2-1e9a-4f42-a526-309b96432454.png)
 
 4. If the deployment was broken up into multiple LTSAs, follow the steps below to adjust the start/end times between output files
 5. If desired, your detections can now be uploaded to the Tethys database
