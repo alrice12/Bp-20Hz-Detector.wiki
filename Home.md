@@ -15,7 +15,7 @@
 - Matlab basics
 - Opening LTSAs in [Triton](https://github.com/MarineBioAcousticsRC/Triton)
 
-## Running the Bp-20Hz-Detector
+## The Bp-20Hz-Detector step-by-step
 
 ### Retrieve appropriate transfer function (TF) file
 
@@ -39,19 +39,23 @@ The TF will correspond to the particular preamplifier used during the deployment
 4. Start Triton
 5. Load appropriate LTSA
 
+### Running the Bp-20Hz-Detector
 
+1. Check that LTSA is at the true start of the recording (not the start of the file where there may be data from a deck test)
+2. Run XMLFin3PowerDetectDay.m (may take a minute or so to execute)
+3. When finished, a line plot will appear with 20 Hz index values from the LTSA timeseries and file start and times will appear in the command window. Verify that this output makes sense.
+   - If output end time does not match the file end time, there may be a gap in that data. If you can locate this gap you can run the detector again (after changing the output file name!) starting just after the gap
+   - You may have to iterate the process above multiple times if there are multiple gaps.
+   - The calculation for the last day’s acoustic index before the break may be off, so you should do one run with just the data for that day. Change the output filename appropriately and comment out line 124 and comment in line 121, where you will switch out number 2 for (number of fractional hours in that day with data)/2 (assuming your LTSA plot length is 2 h; if it’s 1 h, don’t need to divide)
+4. Repeat steps 1-3 for all LTSAs in the deployment.
 
-4.	Load LTSA of the deployment and move to the start of actual recording (make sure you skip the deck testing parts). NOTE: this is for 200kHz data, there is a modified version for 320kHz data (XMLFinPowerDetectDaySOCAL_320k.m – might need further updates)
-a.	You may want to move back and forth a bit; make sure your time is set to 00:00 before running the detector
-5.	Run the code. It may take up to a minute or so to execute. Check the output time series that it makes sense.
-a.	When trying to run the code, if you get an error “Undefined function or variable 'Detections'” make sure MATLAB is looking in the right place for nilus.jar by modifying your javaclasspath. If that doesn’t make sense, follow the directions for Step 1 and 2 of the blue whale B call detector (re: getting nilus.jar in the correct place via ‘trition_dev_sherbert’ folder). 
-6.	Check the output time of end effort and time at the end of your file (by skipping to the end of the LTSA).  If they match, you’re good to go to the next step. If not, there is a timing issue somewhere in the LTSA (likely a data gap). 
-a.	You should identify where it is and then run the code again with the LTSA starting at the beginning of the time period after the gap.  Make sure you rename the output file before running it again (step 2.c.).
-b.	You may have to iterate the process above multiple times if there are multiple gaps.
-c.	The calculation for the last day’s acoustic index before the break may be off, so you should do one run with just the data for that day. Change the output filename appropriately and comment out line 124 and comment in line 121, where you will switch out number 2 for (number of fractional hours in that day with data)/2 (assuming your LTSA plot length is 2 h; if it’s 1 h, don’t need to divide). When doing steps 8 below, you will enter the score value from the file created by this process to the appropriate XML and this short one won’t have to be uploaded.
-7.	Repeat 5 and 6 for all LTSAs in the deployment.
+### Nilus error
 
- 
+If you get an error 
+
+> Undefined function or variable 'Detections' 
+
+make sure MATLAB is looking in the right place for nilus.jar by modifying your javaclasspath. If that doesn’t make sense, follow the directions for Step 1 and 2 of the blue whale B call detector (re: getting nilus.jar in the correct place via ‘trition_dev_sherbert’ folder). 
 
 ### Verify and modify XML output
 1. Open output files in your favorite XML editor ([Notepad++](https://notepad-plus-plus.org/downloads/) should work well)
@@ -70,14 +74,14 @@ If the deployment was broken up in multiple LTSAs, it is likely the output XML d
 
 1. Open Multiple_LTSA_daily_avg_calc.m
 2. Type `format long` in the command window to see all the digits of the score in the next step
-2. Use the provided formula to calculate the appropriate index value for the last detection day in that section by averaging the bit that is in the next LTSA (let’s call it V2) with the value here (V1) as a weighted average. That formula is: 
+3. Use the provided formula to calculate the appropriate index value for the last detection day in that section by averaging the bit that is in the next LTSA (let’s call it V2) with the value here (V1) as a weighted average. That formula is: 
 
 > [(V1 * time) + (V2 * (24 - time))] / 24 
 
    where time is the time when the two files were split
 
-3. Change file effort end time to 23:59:59 on the last day
-4. In the next file, delete Detection entry for the first day
+4. Change file effort end time to 23:59:59 on the last day
+5. In the next file, delete Detection entry for the first day
 5. Change effort start time to the following day at 00:00:00
 
 
