@@ -19,12 +19,15 @@
 
 ### Retrieve appropriate transfer function (TF) file
 
-The TF will correspond to the particular preamplifier used during the deployment being analyzed. To identify the appropriate TF, check the deployment log and find out which preamp was used in the deployment
+The TF will correspond to the particular preamplifier used during the deployment being analyzed. To identify the appropriate TF, check the deployment log and find out which preamp was used in the deployment:
 1. Go to the shared google drive and locate the correct deployment sheet in MBARC_DeploymentMetadata
 2. Go to the appropriate project, site, and deployment and download the deployment sheet. It can be good to compare the deployment and recovery sheets to make sure the Preamp S/Ns match.
 3. Open the sheet and find the Preamp S/N (typically on the top right of the sheet, 6th line down)
+
+![TFnum](https://user-images.githubusercontent.com/54909460/178064450-b3f91628-1396-408d-b8af-3acb88a34f5c.png)
+
 4. Go to the shared google drive and locate the correct TF in MBARC_TF
-5. Download the .tf file (with a name like 667_111028_invSensit.tf, where 667 is the preamp number you want) onto your machine.
+5. Download the .tf file (with a name like 844_111028_invSensit.tf, where 844 is the preamp number you want) onto your machine.
 
 ### Setting up Bp-20Hz-Detector
 
@@ -61,6 +64,9 @@ make sure MATLAB is looking in the right place for nilus.jar by modifying your j
 1. Open output files in your favorite XML editor ([Notepad++](https://notepad-plus-plus.org/downloads/) should work well)
 2. Verify that deployment information (project, site, deployment #) and start/end dates look correct.  
 3. If the deployment did not start at 00:00:00, change the start time of the first detection to match the the deployment start time
+
+![XMLstarttime](https://user-images.githubusercontent.com/54909460/178065604-72efe94f-6b8e-463d-a0fa-e8328edda383.png)
+
 4. If the deployment was broken up into multiple LTSAs, follow the steps below to adjust the start/end times between output files
 5. If desired, your detections can now be uploaded to the Tethys database
 
