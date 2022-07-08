@@ -1,6 +1,84 @@
 # Bp-20Hz-Detector
 
-Automatic acoustic energy detector for fin whale 20 Hz calls
+## Description
+
+**What:** Automatic acoustic energy detector for fin whale 20 Hz calls
+
+**How:** Calculates the difference in acoustic energy between the signal (22 Hz) and background noise levels (average energy between 10 and 34 Hz) from a long-term spectral average (LTSA) in [Triton](https://github.com/MarineBioAcousticsRC/Triton.git).
+
+**Why:** Manual or automatic detection of fin whale 20 Hz calls is difficult when many animals are calling in an area at the same time. the calls overlap and it can be impossible to determine where one call ends and another begins. Because the calls appear as a band of energy, we detect average fin whale acoustic energy instead of individual calls. 
+
+**Output:** an XML file with the average ratio for each day of the timeseries
+
+## Assumed knowledge
+
+- Matlab basics
+- Opening LTSAs in [Triton](https://github.com/MarineBioAcousticsRC/Triton)
+
+## Running the Bp-20Hz-Detector
+
+### Retrieve appropriate transfer function (TF) file
+
+The TF will correspond to the particular preamplifier used during the deployment being analyzed. To identify the appropriate TF, check the deployment log and find out which preamp was used in the deployment
+1. Go to the shared google drive and locate the correct deployment sheet in MBARC_DeploymentMetadata
+2. Go to the appropriate project, site, and deployment and download the deployment sheet. It can be good to compare the deployment and recovery sheets to make sure the Preamp S/Ns match.
+3. Open the sheet and find the Preamp S/N (typically on the top right of the sheet, 6th line down)
+4. Go to the shared google drive and locate the correct TF in MBARC_TF
+5. Download the .tf file (with a name like 667_111028_invSensit.tf, where 667 is the preamp number you want) onto your machine.
+
+### Setting up Bp-20Hz-Detector
+
+1. Start MATLAB
+2. Add [Triton](https://github.com/MarineBioAcousticsRC/Triton), XMLFin3PowerDetectDay.m, and Multiple_LTSA_daily_avg_calc.m to your path
+3. Open XMLFin3PowerDetectDay and modify as necessary
+   - Line 18: userid
+   - Line 29: output path (be sure to use double backslashes here) 
+   - Line 33: output filename
+   - Line 57: path and filename of TF
+   - Lines 104-106: project, site, and deployment
+4. Start Triton
+5. Load appropriate LTSA
+
+
+
+4.	Load LTSA of the deployment and move to the start of actual recording (make sure you skip the deck testing parts). NOTE: this is for 200kHz data, there is a modified version for 320kHz data (XMLFinPowerDetectDaySOCAL_320k.m – might need further updates)
+a.	You may want to move back and forth a bit; make sure your time is set to 00:00 before running the detector
+5.	Run the code. It may take up to a minute or so to execute. Check the output time series that it makes sense.
+a.	When trying to run the code, if you get an error “Undefined function or variable 'Detections'” make sure MATLAB is looking in the right place for nilus.jar by modifying your javaclasspath. If that doesn’t make sense, follow the directions for Step 1 and 2 of the blue whale B call detector (re: getting nilus.jar in the correct place via ‘trition_dev_sherbert’ folder). 
+6.	Check the output time of end effort and time at the end of your file (by skipping to the end of the LTSA).  If they match, you’re good to go to the next step. If not, there is a timing issue somewhere in the LTSA (likely a data gap). 
+a.	You should identify where it is and then run the code again with the LTSA starting at the beginning of the time period after the gap.  Make sure you rename the output file before running it again (step 2.c.).
+b.	You may have to iterate the process above multiple times if there are multiple gaps.
+c.	The calculation for the last day’s acoustic index before the break may be off, so you should do one run with just the data for that day. Change the output filename appropriately and comment out line 124 and comment in line 121, where you will switch out number 2 for (number of fractional hours in that day with data)/2 (assuming your LTSA plot length is 2 h; if it’s 1 h, don’t need to divide). When doing steps 8 below, you will enter the score value from the file created by this process to the appropriate XML and this short one won’t have to be uploaded.
+7.	Repeat 5 and 6 for all LTSAs in the deployment.
+
+ 
+
+### Verify and modify XML output
+1. Open output files in your favorite XML editor ([Notepad++](https://notepad-plus-plus.org/downloads/) should work well)
+2. Verify that deployment information (project, site, deployment #) and start/end dates look correct.  
+3. If the deployment did not start at 00:00:00, change the start time of the first detection to match the the deployment start time
+4. If the deployment was broken up into multiple LTSAs, follow the steps below to adjust the start/end times between output files
+5. If desired, your detections can now be uploaded to the Tethys database
+
+### Multiple XML files for one deployment
+
+If the deployment was broken up in multiple LTSAs, it is likely the output XML do not end on an even day. Since fin whale detection values are supposed to be daily averages, you will need to modify the index values for the last day and effort end time in files 1:(N-1), and you will need to modify effort start time and delete the first detection entry in files 2:N
+
+**Example:** If you have 2 LTSAs you had to run for a deployment and the first one ended on July 2, 2018 at 12:00:00, your XML output for that LTSA would have a final detection day that starts on July 2, 2018 at 00:00:00 and has and average index value for the day. However, when you run the next LTSA, the XML output for that LTSA will start on July 2, 2018 at 12:00:00 and will also have an index value for the day. We want to combine these two index values to be one value for July 2, 2018 and we want it to be the last detection in the first XML output file. 
+
+**For each XML file:**
+
+1. Open Multiple_LTSA_daily_avg_calc.m
+2. Type `format long` in the command window to see all the digits of the score in the next step
+2. Use the provided formula to calculate the appropriate index value for the last detection day in that section by averaging the bit that is in the next LTSA (let’s call it V2) with the value here (V1) as a weighted average. That formula is: 
+
+> [(V1 * time) + (V2 * (24 - time))] / 24 
+
+   where time is the time when the two files were split
+
+3. Change file effort end time to 23:59:59 on the last day
+4. In the next file, delete Detection entry for the first day
+5. Change effort start time to the following day at 00:00:00
 
 
 
