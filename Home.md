@@ -22,7 +22,7 @@
 - XMLFin3PowerDetectDay.m
 - Multiple_LTSA_daily_avg_calc.m
 
-## The Bp-20Hz-Detector step-by-step
+## Getting started
 
 ### Retrieve appropriate transfer function (TF) file
 
@@ -40,7 +40,7 @@ The TF will correspond to the particular preamplifier used during the deployment
 
 5. Download the .tf file (with a name like 844_111028_invSensit.tf, where 844 is the preamp number you want) onto your machine.
 
-### Setting up Bp-20Hz-Detector
+### Set up the detector
 
 1. Start MATLAB
 
@@ -57,7 +57,7 @@ The TF will correspond to the particular preamplifier used during the deployment
 
 5. Load appropriate LTSA
 
-### Running the Bp-20Hz-Detector
+### Run the detector
 
 1. Check that LTSA is at the true start of the recording (not the start of the file where there may be data from a deck test)
 
