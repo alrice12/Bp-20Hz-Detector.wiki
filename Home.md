@@ -57,7 +57,8 @@ The TF will correspond to the particular preamplifier used during the deployment
 
 5. Load appropriate LTSA
 
-### Run the detector
+## Run the detector
+Now that you have your TF and have modified the code for the dataset you want to detect calls in, you're ready to run the detector!
 
 1. Check that LTSA is at the true start of the recording (not the start of the file where there may be data from a deck test)
 
