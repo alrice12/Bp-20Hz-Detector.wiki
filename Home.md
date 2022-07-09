@@ -30,7 +30,7 @@ The TF will correspond to the particular preamplifier used during the deployment
 
 1. Go to the shared google drive and locate the correct deployment sheet in MBARC_DeploymentMetadata
 
-2. Go to the appropriate project, site, and deployment and download the deployment sheet. It can be good to compare the deployment and recovery sheets to make sure the Preamp S/Ns match.
+2. Go to the appropriate project, site, and deployment and download the deployment sheet. It can be good to compare the deployment and recovery sheets to make sure the Preamp S/Ns match
 
 3. Open the sheet and find the Preamp S/N (typically on the top right of the sheet, 6th line down)
 
@@ -38,7 +38,7 @@ The TF will correspond to the particular preamplifier used during the deployment
 
 4. Go to the shared google drive and locate the correct TF in MBARC_TF
 
-5. Download the .tf file (with a name like 844_111028_invSensit.tf, where 844 is the preamp number you want) onto your machine.
+5. Download the .tf file (with a name like 844_111028_invSensit.tf, where 844 is the preamp number you want) onto your machine
 
 ### Set up the detector
 
@@ -66,10 +66,10 @@ Now that you have your TF and have modified the code for the dataset you want to
 
 3. When finished, a line plot will appear with 20 Hz index values from the LTSA timeseries and file start and times will appear in the command window. Verify that this output makes sense.
    - If output end time does not match the file end time, there may be a gap in that data. If you can locate this gap you can run the detector again (after changing the output file name!) starting just after the gap
-   - You may have to iterate the process above multiple times if there are multiple gaps.
+   - You may have to iterate the process above multiple times if there are multiple gaps
    - The calculation for the last day’s acoustic index before the break may be off, so you should do one run with just the data for that day. Change the output filename appropriately and comment out line 124 and comment in line 121, where you will switch out number 2 for (number of fractional hours in that day with data)/2 (assuming your LTSA plot length is 2 h; if it’s 1 h, don’t need to divide)
 
-4. Repeat steps 1-3 for all LTSAs in the deployment.
+4. Repeat steps 1-3 for all LTSAs in the deployment
 
 ### Nilus error
 
@@ -82,7 +82,7 @@ make sure MATLAB is looking in the right place for nilus.jar by modifying your j
 ### Verify and modify XML output
 1. Open output files in your favorite XML editor ([Notepad++](https://notepad-plus-plus.org/downloads/) should work well)
 
-2. Verify that deployment information (project, site, deployment #) and start/end dates look correct.  
+2. Verify that deployment information (project, site, deployment #) and start/end dates look correct  
 
 3. If the deployment did not start at 00:00:00, change the start time of the first detection to match the the deployment start time
 
@@ -94,7 +94,7 @@ make sure MATLAB is looking in the right place for nilus.jar by modifying your j
 
 ### Multiple XML files for one deployment
 
-If the deployment was broken up in multiple LTSAs, it is likely the output XML do not end on an even day. Since fin whale detection values are supposed to be daily averages, you will need to modify the index values for the last day and effort end time in files 1:(N-1), and you will need to modify effort start time and delete the first detection entry in files 2:N
+If the deployment was broken up in multiple LTSAs, it is likely the output XML do not end on an even day. Since fin whale detection values are supposed to be daily averages, you will need to modify the index values for the last day and effort end time in files 1:(N-1), and you will need to modify effort start time and delete the first detection entry in files 2:N.
 
 **Example:** If you have 2 LTSAs you had to run for a deployment and the first one ended on July 2, 2018 at 12:00:00, your XML output for that LTSA would have a final detection day that starts on July 2, 2018 at 00:00:00 and has and average index value for the day. However, when you run the next LTSA, the XML output for that LTSA will start on July 2, 2018 at 12:00:00 and will also have an index value for the day. We want to combine these two index values to be one value for July 2, 2018 and we want it to be the last detection in the first XML output file. 
 
@@ -106,7 +106,7 @@ If the deployment was broken up in multiple LTSAs, it is likely the output XML d
 
 3. Use the provided formula to calculate the appropriate index value for the last detection day in that section by averaging the bit that is in the next LTSA (let’s call it V2) with the value here (V1) as a weighted average. That formula is: 
 
-> [(V1 * time) + (V2 * (24 - time))] / 24 
+   > [(V1 * time) + (V2 * (24 - time))] / 24 
 
    where time is the time when the two files were split
 
