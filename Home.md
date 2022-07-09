@@ -77,7 +77,7 @@ If you get the error
 
 > Undefined function or variable 'Detections' 
 
-make sure MATLAB is looking in the right place for nilus.jar by modifying your javaclasspath. If you don't know what nilus.jar is, follow the set up directions for the [Bm-Bcall-Detector](https://github.com/alrice12/Bm-Bcall-Detector/wiki#setting-up-nilus). 
+make sure MATLAB is looking in the right place for nilus.jar by modifying your javaclasspath. If you don't know what nilus.jar is, follow the set up directions for the [Bm-Bcall-Detector](https://github.com/alrice12/Bm-Bcall-Detector/wiki#getting-started). 
 
 ### Verify and modify XML output
 1. Open output files in your favorite XML editor ([Notepad++](https://notepad-plus-plus.org/downloads/) should work well)
