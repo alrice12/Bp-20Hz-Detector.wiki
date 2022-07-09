@@ -2,13 +2,13 @@
 
 ## Description
 
-**What:** Automatic acoustic energy detector for fin whale 20 Hz calls
+**What:** Automatic acoustic energy detector for fin whale 20 Hz calls.
 
 **How:** Calculates the difference in acoustic energy between the signal (22 Hz) and background noise levels (average energy between 10 and 34 Hz) from a long-term spectral average (LTSA) in [Triton](https://github.com/MarineBioAcousticsRC/Triton.git).
 
-**Why:** Manual or automatic detection of fin whale 20 Hz calls is difficult when many animals are calling in an area at the same time. the calls overlap and it can be impossible to determine where one call ends and another begins. Because the calls appear as a band of energy, we detect average fin whale acoustic energy instead of individual calls. 
+**Why:** Manual or automatic detection of fin whale 20 Hz calls is difficult when many animals are calling in an area at the same time. The calls overlap and it can be impossible to determine where one call ends and another begins. Because the calls appear as a band of energy, we detect average fin whale acoustic energy instead of individual calls. 
 
-**Output:** an XML file with the average ratio for each day of the timeseries
+**Output:** an XML file with the average ratio for each day of the timeseries.
 
 ## Assumed knowledge
 
