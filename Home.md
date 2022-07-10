@@ -62,7 +62,7 @@ The TF will correspond to the particular preamplifier used during the deployment
 ## Run the detector
 Now that you have your TF and have modified the code for the dataset you want to detect calls in, you're ready to run the detector!
 
-1. Check that LTSA is at the true start of the recording (not the start of the file where there may be data from a deck test)
+1. Check that the LTSA is at the true start of the recording (not the start of the file where there may be data from a deck test)
 
 2. Run XMLFin3PowerDetectDay.m (may take a minute or so to execute)
 
