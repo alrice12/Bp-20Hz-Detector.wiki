@@ -86,7 +86,7 @@ make sure MATLAB is looking in the right place for nilus.jar by modifying your j
 
 2. Verify that deployment information (project, site, deployment #) and start/end dates look correct  
 
-3. If the deployment did not start at 00:00:00, change the start time of the first detection to match the the deployment start time
+3. If the deployment did not start at 00:00:00, change the start time of the first detection to match the deployment start time
 
    ![XMLstarttime-sm](https://user-images.githubusercontent.com/54909460/178127039-5f30719b-894d-41ea-83ff-0d8fedb4d2cf.png)
 
