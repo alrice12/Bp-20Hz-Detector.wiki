@@ -86,7 +86,7 @@ make sure MATLAB is looking in the right place for nilus.jar by modifying your j
 
 3. If the deployment did not start at 00:00:00, change the start time of the first detection to match the the deployment start time
 
-![XMLstarttime](https://user-images.githubusercontent.com/54909460/178065926-00d186f2-1e9a-4f42-a526-309b96432454.png)
+   ![XMLstarttime-sm](https://user-images.githubusercontent.com/54909460/178127039-5f30719b-894d-41ea-83ff-0d8fedb4d2cf.png)
 
 4. If the deployment was broken up into multiple LTSAs, follow the steps below to adjust the start/end times between output files
 
