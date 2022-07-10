@@ -34,7 +34,7 @@ The TF will correspond to the particular preamplifier used during the deployment
    
    💡 **Tip:** It's a good idea to compare the deployment and recovery sheets to make sure the Preamp S/Ns match
 
-3. Open the sheet and find the Preamp S/N (typically on the top right of the sheet, 6th line down)
+3. Open the deployment sheet and find the Preamp S/N (typically on the top right of the sheet)
 
 ![TFnum](https://user-images.githubusercontent.com/54909460/178064450-b3f91628-1396-408d-b8af-3acb88a34f5c.png)
 
