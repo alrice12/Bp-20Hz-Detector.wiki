@@ -96,7 +96,7 @@ make sure MATLAB is looking in the right place for nilus.jar by modifying your j
 
 ### Multiple XML files for one deployment
 
-If the deployment was broken up in multiple LTSAs, it is likely the output XML do not end on an even day. Since fin whale detection values are supposed to be daily averages, you will need to modify the index values for the last day and effort end time in files 1:(N-1), and you will need to modify effort start time and delete the first detection entry in files 2:N.
+If the deployment was broken up into multiple LTSAs, it is likely the output XML do not end on an even day. Since fin whale detection values are supposed to be daily averages, you will need to modify the index values for the last day and effort end time in files 1:(N-1), and you will need to modify effort start time and delete the first detection entry in files 2:N.
 
 **Example:** If you have 2 LTSAs you had to run for a deployment and the first one ended on July 2, 2018 at 12:00:00, your XML output for that LTSA would have a final detection day that starts on July 2, 2018 at 00:00:00 and has and average index value for the day. However, when you run the next LTSA, the XML output for that LTSA will start on July 2, 2018 at 12:00:00 and will also have an index value for the day. We want to combine these two index values to be one value for July 2, 2018 and we want it to be the last detection in the first XML output file. 
 
