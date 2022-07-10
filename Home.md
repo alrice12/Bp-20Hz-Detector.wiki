@@ -67,9 +67,9 @@ Now that you have your TF and have modified the code for the dataset you want to
 2. Run XMLFin3PowerDetectDay.m (may take a minute or so to execute)
 
 3. When finished, a line plot will appear with 20 Hz index values from the LTSA timeseries and file start and times will appear in the command window. Verify that this output makes sense.
-   - If output end time does not match the file end time, there may be a gap in that data. If you can locate this gap you can run the detector again (after changing the output file name!) starting just after the gap
+   - If output end time does not match the file end time, there may be a gap in the data. If you can locate this gap you can run the detector again (after changing the output file name!) starting just after the gap
    - You may have to iterate the process above multiple times if there are multiple gaps
-   - The calculation for the last day’s acoustic index before the break may be off, so you should do one run with just the data for that day. Change the output filename appropriately and comment out line 124 and comment in line 121, where you will switch out number 2 for (number of fractional hours in that day with data)/2 (assuming your LTSA plot length is 2 h; if it’s 1 h, don’t need to divide)
+   - The calculation for the last day’s acoustic index before the break may be off, so you should do one run with just the data for that day. Change the output filename appropriately and comment out line 124 and comment in line 121, where you will switch out number 2 for [number of fractional hours in that day with data]/2 (assuming your LTSA plot length is 2 h; if it’s 1 h, you don’t need to divide)
 
 4. Repeat steps 1-3 for all LTSAs in the deployment
 
