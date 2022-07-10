@@ -32,7 +32,7 @@ The TF will correspond to the particular preamplifier used during the deployment
 
 2. Go to the appropriate project, site, and deployment and download the deployment sheet. 
    
-   💡 **Tip:** It can be good to compare the deployment and recovery sheets to make sure the Preamp S/Ns match
+   💡 **Tip:** It's a good idea to compare the deployment and recovery sheets to make sure the Preamp S/Ns match
 
 3. Open the sheet and find the Preamp S/N (typically on the top right of the sheet, 6th line down)
 
