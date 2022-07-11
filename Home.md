@@ -1,3 +1,5 @@
+![MBARC_logos_mod](https://user-images.githubusercontent.com/54909460/178322347-2efd2c2a-8bd0-488e-89c7-fc7b033aa3ea.jpg)
+
 # Bp-20Hz-Detector
 
 ## Description
